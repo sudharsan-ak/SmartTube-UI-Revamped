@@ -3,7 +3,10 @@ package com.liskovsoft.smartyoutubetv2.tv.presenter;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Build.VERSION;
 import android.util.Pair;
 import android.view.View;
@@ -37,8 +40,6 @@ public class VideoCardPresenter extends LongClickPresenter {
     private static final String TAG = VideoCardPresenter.class.getSimpleName();
     private int mDefaultBackgroundColor = -1;
     private int mDefaultTextColor = -1;
-    private int mSelectedBackgroundColor = -1;
-    private int mSelectedTextColor = -1;
     private int mCardPreviewType;
     private int mThumbQuality;
     private int mWidth;
@@ -52,10 +53,6 @@ public class VideoCardPresenter extends LongClickPresenter {
             ContextCompat.getColor(context, Helpers.getThemeAttr(context, R.attr.cardDefaultBackground));
         mDefaultTextColor =
                 ContextCompat.getColor(context, R.color.card_default_text);
-        mSelectedBackgroundColor =
-                ContextCompat.getColor(context, Helpers.getThemeAttr(context, R.attr.cardSelectedBackground));
-        mSelectedTextColor =
-                ContextCompat.getColor(context, R.color.card_selected_text_grey);
 
         mCardPreviewType = getCardPreviewType(context);
         mThumbQuality = getThumbQuality(context);
@@ -67,11 +64,27 @@ public class VideoCardPresenter extends LongClickPresenter {
 
         updateDimensions(context);
 
+        boolean isRounded = MainUIData.instance(context).isUiTweakEnabled(MainUIData.UI_TWEAK_ROUNDED_CORNERS);
+        Drawable focusRim = ContextCompat.getDrawable(context,
+                isRounded ? R.drawable.card_glass_rim : R.drawable.card_glass_rim_square);
+        Drawable restingEdge = ContextCompat.getDrawable(context,
+                isRounded ? R.drawable.card_glass_edge : R.drawable.card_glass_edge_square);
+
         ComplexImageCardView cardView = new ComplexImageCardView(context) {
             @Override
             public void setSelected(boolean selected) {
                 updateCardBackgroundColor(this, selected);
                 super.setSelected(selected);
+                invalidate(); // redraw the card edge
+            }
+
+            // Not a foreground drawable: the row's dim effect owns the foreground.
+            @Override
+            protected void dispatchDraw(Canvas canvas) {
+                super.dispatchDraw(canvas);
+                Drawable edge = isSelected() ? focusRim : restingEdge;
+                edge.setBounds(0, 0, getWidth(), getHeight());
+                edge.draw(canvas);
             }
         };
 
@@ -93,9 +106,6 @@ public class VideoCardPresenter extends LongClickPresenter {
     }
 
     private void updateCardBackgroundColor(ComplexImageCardView view, boolean selected) {
-        int backgroundColor = selected ? mSelectedBackgroundColor : mDefaultBackgroundColor;
-        int textColor = selected ? mSelectedTextColor : mDefaultTextColor;
-
         // Both background colors should be set because the view's
         // background is temporarily visible during animations.
         // NOTE: has visual bug with rounded corners
@@ -103,16 +113,21 @@ public class VideoCardPresenter extends LongClickPresenter {
 
         View infoField = view.findViewById(R.id.info_field);
         if (infoField != null) {
-            infoField.setBackgroundColor(backgroundColor);
+            // Theme card color with a glass highlight on top
+            infoField.setBackground(new LayerDrawable(new Drawable[] {
+                    new ColorDrawable(mDefaultBackgroundColor),
+                    ContextCompat.getDrawable(view.getContext(),
+                            selected ? R.drawable.card_glass_sheen_focused : R.drawable.card_glass_sheen)
+            }));
         }
 
         TextView titleText = view.findViewById(R.id.title_text);
         if (titleText != null) {
-            titleText.setTextColor(textColor);
+            titleText.setTextColor(mDefaultTextColor);
         }
         TextView contentText = view.findViewById(R.id.content_text);
         if (contentText != null) {
-            contentText.setTextColor(textColor);
+            contentText.setTextColor(mDefaultTextColor);
         }
     }
 
