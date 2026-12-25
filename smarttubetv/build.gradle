@@ -30,15 +30,8 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
-// The first letter of the flavor name must be in uppercase
-if (new File("${projectDir}/google-services.json").exists() && (getGradle().getStartParameter().getTaskRequests().toString().contains("Stbeta") ||
-        getGradle().getStartParameter().getTaskRequests().toString().contains("Ststable"))) {
-    // Google Services Gradle plugin (transforms google-services.json file)
-    apply plugin: 'com.google.gms.google-services'
-
-    // Apply the Crashlytics Gradle plugin
-    apply plugin: 'com.google.firebase.crashlytics'
-}
+// UI Revamped: the Google Services and Crashlytics plugins are intentionally not applied,
+// so custom builds never report crashes to the upstream Firebase project.
 
 android {
     // FIX: Default interface methods are only supported starting with Android N (--min-api 24)
@@ -164,7 +157,7 @@ android {
             targetSdkVersion project.properties.compileSdkVersion
         }
         ststable {
-            applicationId "org.smarttube.stable"
+            applicationId "org.smarttube.stable.revamp"
             targetSdkVersion project.properties.compileSdkVersion
         }
         stfdroid {

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string translatable="false" name="app_name"><![CDATA[SmartTube]]></string>
+    <string translatable="false" name="app_name"><![CDATA[SmartTube Revamped]]></string>
+    <!-- UI Revamped: must match the ststable applicationId -->
+    <string translatable="false" name="search_authority">org.smarttube.stable.revamp</string>
     <string translatable="false" name="browse_title"><![CDATA[SmartTube]]></string>
 </resources>

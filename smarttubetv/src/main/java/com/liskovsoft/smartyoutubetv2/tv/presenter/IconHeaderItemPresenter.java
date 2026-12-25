@@ -46,6 +46,7 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
 
         View view = inflater.inflate(R.layout.icon_header_item, null);
         view.setAlpha(mUnselectedAlpha); // Initialize icons to be at half-opacity.
+        setPillAlpha(view, 0);
 
         return new ViewHolder(view);
     }
@@ -96,6 +97,15 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
     protected void onSelectLevelChanged(RowHeaderPresenter.ViewHolder holder) {
         holder.view.setAlpha(mUnselectedAlpha + holder.getSelectLevel() *
                 (1.0f - mUnselectedAlpha));
+        setPillAlpha(holder.view, holder.getSelectLevel());
+    }
+
+    /** Shows the glass pill only behind the selected header. */
+    private void setPillAlpha(View view, float selectLevel) {
+        Drawable pill = view.getBackground();
+        if (pill != null) {
+            pill.mutate().setAlpha(Math.round(selectLevel * 255));
+        }
     }
 
     private final RequestListener<Drawable> mErrorListener = new RequestListener<Drawable>() {

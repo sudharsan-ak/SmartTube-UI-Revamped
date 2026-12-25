@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI Revamped: focus rim, rounded card corners setting on -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/lb_rounded_rect_corner_radius" />
+    <stroke android:width="2dp" android:color="#D9FFFFFF" />
+</shape>
