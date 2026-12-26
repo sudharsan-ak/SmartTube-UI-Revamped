@@ -30,6 +30,7 @@ import com.liskovsoft.sharedutils.helpers.PermissionHelpers;
 import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
 import com.liskovsoft.smartyoutubetv2.common.prefs.SearchData;
 import com.liskovsoft.smartyoutubetv2.tv.BuildConfig;
+import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.search.SearchOrbGlass;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.util.ViewUtil;
 
@@ -124,12 +125,16 @@ public class ChannelHeaderPresenter extends RowPresenter {
         }
 
         searchOrbView.setOnFocusChangeListener((v, focused) -> {
+            SearchOrbGlass.apply(searchOrbView, focused);
+
             if (focused) {
                 Helpers.hideKeyboard(context, v);
             }
         });
 
         searchSettingsOrbView.setOnFocusChangeListener((v, focused) -> {
+            SearchOrbGlass.apply(searchSettingsOrbView, focused);
+
             if (focused) {
                 Helpers.hideKeyboard(context, v);
             }
@@ -137,6 +142,8 @@ public class ChannelHeaderPresenter extends RowPresenter {
 
         OnFocusChangeListener previousListener = speechOrbView.getOnFocusChangeListener();
         speechOrbView.setOnFocusChangeListener((v, focused) -> {
+            SearchOrbGlass.apply(speechOrbView, focused);
+
             if (!focused) {
                 stopSpeechService(context);
             }
@@ -146,6 +153,10 @@ public class ChannelHeaderPresenter extends RowPresenter {
                 previousListener.onFocusChange(v, focused);
             }
         });
+
+        SearchOrbGlass.apply(searchOrbView, searchOrbView.isFocused());
+        SearchOrbGlass.apply(searchSettingsOrbView, searchSettingsOrbView.isFocused());
+        SearchOrbGlass.apply(speechOrbView, speechOrbView.isFocused());
     }
 
     @Override

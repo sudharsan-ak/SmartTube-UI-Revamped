@@ -13,19 +13,21 @@ import com.liskovsoft.smartyoutubetv2.tv.presenter.base.LongClickPresenter;
 import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.vineyard.TagCardView;
 
 public class TagPresenter extends LongClickPresenter {
-    private static int sDefaultBackgroundColor;
+    private boolean mIsHistory;
     private static int sDefaultTextColor;
-    private static int sSelectedBackgroundColor;
     private static int sSelectedTextColor;
+
+    /**
+     * UI Revamped: with an empty search field the entries are past searches, otherwise suggestions
+     */
+    public void setHistory(boolean isHistory) {
+        mIsHistory = isHistory;
+    }
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent) {
-        sDefaultBackgroundColor =
-                ContextCompat.getColor(parent.getContext(), Helpers.getThemeAttr(parent.getContext(), R.attr.cardDefaultBackground));
         sDefaultTextColor =
                 ContextCompat.getColor(parent.getContext(), R.color.card_default_text);
-        sSelectedBackgroundColor =
-                ContextCompat.getColor(parent.getContext(), R.color.card_selected_background_white);
         sSelectedTextColor =
                 ContextCompat.getColor(parent.getContext(), R.color.card_selected_text_grey);
 
@@ -49,7 +51,7 @@ public class TagPresenter extends LongClickPresenter {
     }
 
     private static void updateCardBackgroundColor(TagCardView view, boolean selected) {
-        view.setBackgroundColor(selected ? sSelectedBackgroundColor : sDefaultBackgroundColor);
+        view.setBackgroundResource(selected ? R.drawable.search_chip_focused : R.drawable.search_chip_glass);
     }
 
     private static void updateCardTextColor(TagCardView view, boolean selected) {
@@ -66,7 +68,7 @@ public class TagPresenter extends LongClickPresenter {
 
             if (post.tag != null) {
                 cardView.setCardText(post.tag);
-                //cardView.setCardIcon(R.drawable.ic_tag);
+                cardView.setCardIcon(mIsHistory ? R.drawable.icon_history : R.drawable.action_search);
             }
         } else if (item instanceof User) {
             User post = (User) item;

@@ -51,6 +51,7 @@ public class TagCardView extends BaseCardView {
     public void setCardIcon(int resource) {
         mResultImage.setVisibility(View.VISIBLE);
         mResultImage.setImageDrawable(ContextCompat.getDrawable(getContext(), resource));
+        mResultImage.setColorFilter(mTagNameText.getCurrentTextColor());
     }
 
     private static Context getStyledContext(Context context, AttributeSet attrs, int defStyleAttr) {
@@ -89,6 +90,7 @@ public class TagCardView extends BaseCardView {
     public void setTextColor(int color) {
         if (mTagNameText != null) {
             mTagNameText.setTextColor(color);
+            mResultImage.setColorFilter(color);
         }
     }
 }
