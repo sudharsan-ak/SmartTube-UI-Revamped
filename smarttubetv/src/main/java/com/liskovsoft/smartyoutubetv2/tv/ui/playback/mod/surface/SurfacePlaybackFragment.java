@@ -48,6 +48,11 @@ public class SurfacePlaybackFragment extends PlaybackSupportFragment {
         mLeanbackSubtitles = root.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.leanback_subtitles);
         mSubtitlesPadding = mLeanbackSubtitles.getPaddingLeft();
         setBackgroundType(PlaybackSupportFragment.BG_LIGHT);
+        // UI Revamped: top and bottom fade instead of dimming the whole video. Set after the type, which replaces the drawable
+        View overlayBackground = root.findViewById(androidx.leanback.R.id.playback_fragment_background);
+        if (overlayBackground != null) {
+            overlayBackground.setBackground(new PlayerScrimDrawable());
+        }
         return root;
     }
 
