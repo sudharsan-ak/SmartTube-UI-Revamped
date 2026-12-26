@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI Revamped: player button groups -->
+<resources>
+    <item name="action_more" type="id" />
+    <string name="player_more">More</string>
+    <string name="player_screen_off_now">Turn off now</string>
+    <string name="player_toggle_now">Turn on or off</string>
+    <dimen name="player_button_spacing">40dp</dimen>
+    <dimen name="player_button_natural_spacing">0dp</dimen>
+    <string name="player_description">Description</string>
+    <string name="player_subscribe">Subscribe</string>
+    <string name="player_subscribed">Subscribed</string>
+    <!-- Title block, overrides the Leanback sizes -->
+    <dimen name="lb_details_description_title_text_size">18sp</dimen>
+    <dimen name="lb_details_description_title_resized_text_size">18sp</dimen>
+    <dimen name="lb_details_description_title_line_spacing">24dp</dimen>
+    <dimen name="lb_details_description_subtitle_text_size">13sp</dimen>
+    <dimen name="lb_details_description_under_title_baseline_margin">24dp</dimen>
+    <dimen name="lb_details_description_under_subtitle_baseline_margin">22dp</dimen>
+    <!-- Compact buttons, overrides the Leanback sizes -->
+    <dimen name="lb_control_button_secondary_diameter">40dp</dimen>
+    <dimen name="lb_control_button_secondary_height">40dp</dimen>
+    <dimen name="lb_control_icon_width">24dp</dimen>
+    <dimen name="lb_control_icon_height">24dp</dimen>
+    <!-- Pure white overlay text, overrides the faded Leanback colors -->
+    <color name="lb_details_description_color">#FFFFFFFF</color>
+    <color name="lb_details_description_body_color">#FFFFFFFF</color>
+    <color name="lb_playback_controls_time_text_color">#FFFFFFFF</color>
+    <!-- Raises the controls so the top of the first row below shows, like YouTube -->
+    <dimen name="lb_playback_controls_padding_bottom">125dp</dimen>
+</resources>

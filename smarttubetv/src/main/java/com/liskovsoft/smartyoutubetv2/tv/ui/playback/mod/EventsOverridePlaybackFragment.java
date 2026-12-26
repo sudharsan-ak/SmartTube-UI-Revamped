@@ -7,6 +7,7 @@ import android.view.View;
 import androidx.leanback.app.PlaybackSupportFragment;
 import androidx.leanback.widget.VerticalGridView;
 import com.liskovsoft.sharedutils.helpers.Helpers;
+import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.ui.playback.mod.surface.SurfacePlaybackFragment;
 
 /**
@@ -73,6 +74,12 @@ public class EventsOverridePlaybackFragment extends SurfacePlaybackFragment {
 
                 if (keyAction == KeyEvent.ACTION_DOWN) {
                     tickle();
+
+                    // UI Revamped: don't pass UP to the just opened controls, it would close them
+                    if (controlsHidden && keyCode == KeyEvent.KEYCODE_DPAD_UP) {
+                        consumeEvent = true;
+                        focusPlayerButtons();
+                    }
                 }
                 break;
             case KeyEvent.KEYCODE_BACK:
@@ -99,6 +106,19 @@ public class EventsOverridePlaybackFragment extends SurfacePlaybackFragment {
                 }
         }
         return consumeEvent;
+    }
+
+    /**
+     * UI Revamped: UP on a hidden screen opens the controls on the button row, the same place DOWN does
+     */
+    private void focusPlayerButtons() {
+        View root = getView();
+        View buttons = root != null ? root.findViewById(R.id.player_buttons_row) : null;
+
+        if (buttons != null) {
+            setSelectedPosition(0, false);
+            buttons.post(buttons::requestFocus);
+        }
     }
 
     private View.OnKeyListener getInputEventHandler() {

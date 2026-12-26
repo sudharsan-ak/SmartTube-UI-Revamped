@@ -244,6 +244,8 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
         PlaybackRowPresenter rowPresenter = super.onCreateRowPresenter();
 
         ((PlaybackTransportRowPresenter) rowPresenter).setOnActionLongClickedListener(this);
+        ((PlaybackTransportRowPresenter) rowPresenter).setOnMoreClickedListener(
+                overflow -> PlayerMoreDialog.show(getContext(), overflow, this));
 
         return rowPresenter;
     }

@@ -1,6 +1,8 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks;
 
 import android.content.Context;
+import android.widget.TextView;
+import android.graphics.Typeface;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.LinearLayout.LayoutParams;
@@ -53,10 +55,20 @@ public abstract class MaxControlsVideoPlayerGlue<T extends PlayerAdapter>
                         fixThumbOverlapping(viewHolder);
 
                         PlaybackBaseControlGlue<?> glue = (PlaybackBaseControlGlue<?>) obj;
+                        // UI Revamped: bold title, sizes are in player_groups.xml
+                        viewHolder.getTitle().setTypeface(Typeface.DEFAULT_BOLD);
+                        addShadow(viewHolder.getTitle(), viewHolder.getSubtitle(), viewHolder.getBody());
                         viewHolder.getTitle().setText(glue.getTitle());
                         viewHolder.getSubtitle().setText(glue.getSubtitle());
                         // MOD: add extra title line
                         //viewHolder.getBody().setText(glue.getBody());
+                    }
+
+                    private void addShadow(TextView... views) {
+                        for (TextView view : views) {
+                            float density = view.getResources().getDisplayMetrics().density;
+                            view.setShadowLayer(3 * density, 0, density, 0xB3000000);
+                        }
                     }
 
                     private void fixOverlappedTitle(ViewHolder viewHolder) {

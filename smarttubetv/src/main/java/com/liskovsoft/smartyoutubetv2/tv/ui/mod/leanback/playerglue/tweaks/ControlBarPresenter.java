@@ -136,6 +136,11 @@ class ControlBarPresenter extends Presenter {
             // Includes margin between icons plus two times half the icon width.
             //return getChildMarginDefault(context) + getControlIconWidth(context);
 
+            // UI Revamped: fixed spacing between button centers, so three groups fit in one row
+            if (mChildSpacingRes != 0) {
+                return context.getResources().getDimensionPixelSize(mChildSpacingRes);
+            }
+
             // TODO: modified
             // Decrease margin between player's buttons
             return getChildMarginDefault(context) + getControlIconWidth(context) / 3;
@@ -202,6 +207,10 @@ class ControlBarPresenter extends Presenter {
                 mControlBar.addView(vh.view);
             }
             presenter.onBindViewHolder(vh, item);
+
+            if (vh.view instanceof PlayerButtonView) { // UI Revamped: set on every bind, positions can change their action
+                ((PlayerButtonView) vh.view).bind((Action) item, mOwnGlass);
+            }
         }
 
         /**
@@ -222,6 +231,8 @@ class ControlBarPresenter extends Presenter {
     boolean mDefaultFocusToMiddle = true;
     boolean mFocusRecovery = true;
     boolean mIsSharedFocusEnabled = true;
+    int mChildSpacingRes;
+    boolean mOwnGlass;
 
     /**
      * Constructor for a ControlBarPresenter.
@@ -338,6 +349,14 @@ class ControlBarPresenter extends Presenter {
      */
     void setFocusRecovery(boolean focusRecovery) {
         mFocusRecovery = focusRecovery;
+    }
+
+    void setOwnGlass(boolean ownGlass) {
+        mOwnGlass = ownGlass;
+    }
+
+    void setChildSpacing(int dimenRes) {
+        mChildSpacingRes = dimenRes;
     }
 
     /**
