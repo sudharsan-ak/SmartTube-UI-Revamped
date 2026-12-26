@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI Revamped: search screen -->
+<resources>
+    <dimen name="lb_search_bar_items_height">48dp</dimen>
+    <dimen name="lb_search_orb_size">46dp</dimen>
+    <!-- Less empty space between the search bar and what's below it -->
+    <dimen name="lb_search_browse_rows_align_top">110dp</dimen>
+    <color name="search_orb_glass">#26FFFFFF</color>
+    <color name="search_orb_focused">#FFFFFFFF</color>
+    <color name="search_orb_focused_icon">#FF111111</color>
+</resources>

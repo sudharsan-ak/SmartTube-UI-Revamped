@@ -387,6 +387,7 @@ public class SearchSupportFragment extends Fragment {
         // MOD: commit search button
         mSearchOrbView = mSearchBar.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.lb_search_bar_search_orb);
         mSearchOrbView.setOnFocusChangeListener((v, focused) -> {
+            SearchOrbGlass.apply(mSearchOrbView, focused);
             if (focused) {
                 Helpers.hideKeyboard(getContext(), v);
             }
@@ -396,6 +397,7 @@ public class SearchSupportFragment extends Fragment {
         // MOD: search settings button
         mSearchSettingsOrbView = mSearchBar.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.search_settings_orb);
         mSearchSettingsOrbView.setOnFocusChangeListener((v, focused) -> {
+            SearchOrbGlass.apply(mSearchSettingsOrbView, focused);
             if (focused) {
                 Helpers.hideKeyboard(getContext(), v);
             }
@@ -405,6 +407,8 @@ public class SearchSupportFragment extends Fragment {
         mSpeechOrbView = mSearchBar.findViewById(R.id.lb_search_bar_speech_orb);
         OnFocusChangeListener previousListener = mSpeechOrbView.getOnFocusChangeListener();
         mSpeechOrbView.setOnFocusChangeListener((v, focused) -> {
+            SearchOrbGlass.apply(mSpeechOrbView, focused);
+
             if (!focused) {
                 stopSpeechService();
             }
@@ -416,6 +420,10 @@ public class SearchSupportFragment extends Fragment {
         });
 
         // End MOD
+
+        SearchOrbGlass.apply(mSearchOrbView, mSearchOrbView.isFocused());
+        SearchOrbGlass.apply(mSearchSettingsOrbView, mSearchSettingsOrbView.isFocused());
+        SearchOrbGlass.apply(mSpeechOrbView, mSpeechOrbView.isFocused());
 
         readArguments(getArguments());
         if (null != mBadgeDrawable) {
