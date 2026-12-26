@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI Revamped: overrides the chat library shape drawn on top of the focused comment.
+     The library tints it, so only the alpha values here take effect. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/message_bubble_corners_radius" />
+    <solid android:color="#47FFFFFF" />
+    <stroke android:width="3dp" android:color="#FFFFFFFF" />
+</shape>

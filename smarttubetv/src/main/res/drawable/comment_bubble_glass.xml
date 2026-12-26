@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI Revamped: glass comment bubble. The focus highlight is shape_incoming_message -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/message_bubble_corners_radius" />
+    <gradient android:angle="315" android:startColor="#17FFFFFF" android:endColor="#0AFFFFFF" />
+    <stroke android:width="1dp" android:color="#24FFFFFF" />
+</shape>

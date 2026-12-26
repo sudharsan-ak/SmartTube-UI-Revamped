@@ -43,6 +43,7 @@
             app:showIncomingTime="false"
             app:isMessageFocusable="false"
             app:incomingDefaultBubbleColor="@color/live_chat_bg"
+            app:incomingBubbleDrawable="@drawable/live_chat_bubble"
             app:incomingTextColor="@color/white"
             app:incomingBubblePaddingLeft="10sp"
             app:incomingBubblePaddingRight="10sp"

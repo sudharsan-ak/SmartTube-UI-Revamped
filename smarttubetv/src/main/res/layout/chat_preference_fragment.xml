@@ -5,7 +5,7 @@
               android:id="@+id/main_frame"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
-              android:background="@color/lb_preference_decor_list_background"
+              android:background="@drawable/dialog_panel_glass"
               android:elevation="@dimen/lb_preference_decor_elevation"
               android:orientation="vertical"
               android:transitionGroup="false"
@@ -16,6 +16,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/defaultBrandColor"
+        android:foreground="@drawable/dialog_header_glass"
         android:elevation="@dimen/lb_preference_decor_title_container_elevation"
         android:transitionGroup="false"
         >
@@ -64,9 +65,10 @@
         app:incomingAvatarWidth="30dp"
         app:incomingAvatarHeight="30dp"
         app:incomingDefaultBubbleColor="@color/comments_bg"
-        app:incomingDefaultBubbleSelectedColor="@color/comments_bg_pressed"
-        app:incomingDefaultBubblePressedColor="@color/comments_bg_pressed"
+        app:incomingDefaultBubbleSelectedColor="@color/white"
+        app:incomingDefaultBubblePressedColor="@color/white"
         app:incomingTextColor="@color/white"
+        app:incomingBubbleDrawable="@drawable/comment_bubble_glass"
         />
 
 </LinearLayout>
